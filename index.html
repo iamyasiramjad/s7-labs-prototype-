@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S7 Labs — Design Variants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0C;
+    --surface: #141418;
+    --surface-2: #1C1C22;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.16);
+    --fg: #EDEDED;
+    --fg-muted: #8A8A8F;
+    --fg-dim: #55555B;
+    --accent: #B8FF5C;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    letter-spacing: -0.005em;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(184,255,92,0.08), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 90%, rgba(126,91,255,0.08), transparent 60%),
+      radial-gradient(circle at center, rgba(255,255,255,0.04) 1px, transparent 1.2px);
+    background-size: auto, auto, 28px 28px;
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 32px 60px;
+  }
+
+  header.page {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 64px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .wordmark {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .wordmark .dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(184,255,92,0.5);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(184,255,92,0.4); }
+    70% { box-shadow: 0 0 0 8px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+  .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--fg-dim);
+  }
+
+  .intro {
+    margin-bottom: 56px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--fg-dim);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--border-strong); }
+  h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 0 0 18px;
+  }
+  .lede {
+    font-size: 16px;
+    color: var(--fg-muted);
+    max-width: 580px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    display: block;
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition: border-color .25s, transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .3s;
+  }
+  .card:hover {
+    border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 50%, var(--border));
+    transform: translateY(-4px);
+    box-shadow:
+      0 24px 48px -20px rgba(0,0,0,0.6),
+      0 0 40px -8px color-mix(in srgb, var(--card-accent, var(--accent)) 30%, transparent);
+  }
+
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: #000;
+  }
+  .thumb-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 48px;
+    letter-spacing: -0.03em;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .card:hover .thumb-inner { transform: scale(1.05); }
+
+  /* Variant thumbs — each is a visual hint of the design */
+  .thumb.v1 {
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 40%, rgba(245,166,35,0.25), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(245,166,35,0.12), transparent 60%),
+      #0A0A0A;
+  }
+  .thumb.v1 .thumb-inner {
+    color: #EDEDED;
+  }
+  .thumb.v1 .thumb-inner span.accent {
+    color: #F5A623;
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .thumb.v2 {
+    background:
+      radial-gradient(ellipse 60% 50% at 25% 30%, rgba(184,255,92,0.3), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 75% 70%, rgba(79,140,255,0.18), transparent 60%),
+      radial-gradient(ellipse 40% 30% at 50% 90%, rgba(255,130,80,0.15), transparent 60%),
+      #060608;
+  }
+  .thumb.v2 .thumb-inner {
+    color: #EDEDED;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 44px;
+  }
+  .thumb.v2 .beam {
+    width: 3px; height: 60px;
+    background: linear-gradient(to bottom, transparent, #B8FF5C, transparent);
+    box-shadow: 0 0 12px rgba(184,255,92,0.6);
+    border-radius: 2px;
+    transform: skewX(-14deg);
+  }
+
+  .thumb.v3 {
+    background:
+      radial-gradient(ellipse 50% 40% at 25% 30%, rgba(255,107,138,0.45), transparent 60%),
+      radial-gradient(ellipse 45% 40% at 75% 35%, rgba(178,132,255,0.4), transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 85%, rgba(120,220,200,0.3), transparent 60%),
+      #FBF7F2;
+  }
+  .thumb.v3 .thumb-inner {
+    color: transparent;
+    background: linear-gradient(180deg, #1a0f2b 0%, #5a2b6d 60%, #FF6B8A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow:
+      1px 1px 0 rgba(30,20,40,0.25),
+      2px 2px 0 rgba(30,20,40,0.22),
+      3px 3px 0 rgba(30,20,40,0.18),
+      4px 4px 0 rgba(30,20,40,0.15),
+      5px 5px 10px rgba(30,20,40,0.25);
+    font-weight: 600;
+  }
+
+  .card-body {
+    padding: 22px 22px 20px;
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--fg-dim);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card-meta .tag {
+    padding: 3px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    color: var(--fg-muted);
+  }
+  .card-title {
+    font-family: var(--sans);
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--fg-muted);
+    line-height: 1.5;
+    margin: 0 0 16px;
+    min-height: 3em;
+  }
+  .card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--fg-muted);
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .card-foot .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color .25s, gap .25s;
+  }
+  .card:hover .card-foot .open {
+    color: var(--card-accent, var(--accent));
+    gap: 10px;
+  }
+  .card-foot .arrow { transition: transform .25s; }
+  .card:hover .arrow { transform: translateX(4px); }
+
+  .card.v1 { --card-accent: #F5A623; }
+  .card.v2 { --card-accent: #B8FF5C; }
+  .card.v3 { --card-accent: #FF6B8A; }
+
+  footer.page {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--fg-dim);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 48px 20px; }
+    .grid { grid-template-columns: 1fr; }
+    header.page { margin-bottom: 40px; }
+    footer.page { flex-direction: column; gap: 10px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page">
+      <span class="wordmark"><span class="dot"></span> S7 LABS · REVIEW</span>
+      <span class="meta">v0.3 · APR 2026</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">Design Variants · Landing Page</div>
+      <h1>Three directions.<br>One innovation lab.</h1>
+      <p class="lede">
+        Review the three design explorations for the S7 Labs landing page. Each variant shares the same routing structure and copy — the differences are in visual language, atmosphere, and motion. Click any card to explore the full prototype.
+      </p>
+    </section>
+
+    <div class="grid">
+
+      <a href="S7 Labs v1.html" class="card v1">
+        <div class="thumb v1">
+          <div class="thumb-inner">S7<span class="accent">/</span>Labs</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>VARIANT 01</span>
+            <span class="tag">MINIMAL</span>
+          </div>
+          <h2 class="card-title">Quiet Lab</h2>
+          <p class="card-desc">The original minimal direction — dark, typographic, restrained. Typewriter routes and subtle dot grid.</p>
+          <div class="card-foot">
+            <span>/v1 · 8 routes</span>
+            <span class="open">OPEN <span class="arrow">→</span></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="S7 Labs.html" class="card v2">
+        <div class="thumb v2">
+          <div class="thumb-inner">
+            <span>S7</span>
+            <span class="beam"></span>
+            <span>Labs</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>VARIANT 02</span>
+            <span class="tag">ATMOSPHERIC</span>
+          </div>
+          <h2 class="card-title">Kinetic Lab</h2>
+          <p class="card-desc">Aurora background, 3D card tilt, scanning beam between S7 and Labs, oscilloscope rings. Instrument energy.</p>
+          <div class="card-foot">
+            <span>/v2 · 12 motion cues</span>
+            <span class="open">OPEN <span class="arrow">→</span></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="S7 Labs Bright.html" class="card v3">
+        <div class="thumb v3">
+          <div class="thumb-inner">S7 Labs</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>VARIANT 03</span>
+            <span class="tag">BRIGHT</span>
+          </div>
+          <h2 class="card-title">Daylight Lab</h2>
+          <p class="card-desc">Warm cream base, painterly gradient mesh, extruded 3D wordmark with chromatic depth and floating shapes.</p>
+          <div class="card-foot">
+            <span>/v3 · light mode</span>
+            <span class="open">OPEN <span class="arrow">→</span></span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <footer class="page">
+      <span>S7 LABS · A SYSTEM7 VENTURE</span>
+      <span>PRESS T INSIDE ANY VARIANT TO OPEN TWEAKS</span>
+    </footer>
+  </div>
+</body>
+</html>
